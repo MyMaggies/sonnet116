@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakespeare's Sonnet 116 - Learning Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .video-section {
+            margin-bottom: 40px;
+        }
+
+        .video-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .explanation-section,
+        .glossary-section {
+            margin-bottom: 40px;
+        }
+
+        .explanation-section h2,
+        .glossary-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .explanation-section p {
+            font-size: 1.1em;
+            color: #34495e;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .glossary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .glossary-item {
+            margin-bottom: 15px;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .glossary-definition {
+            color: #34495e;
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        .quiz-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .quiz-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .question {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .question h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .options {
+            margin-top: 15px;
+        }
+
+        .option {
+            display: block;
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .score-display.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .explanation-section h2,
+            .glossary-section h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Shakespeare's Sonnet 116</h1>
+            <p>Let me not to the marriage of true minds admit impediments...</p>
+        </header>
+
+        <div class="content">
+            <!-- Video Section -->
+            <div class="video-section">
+                <h2>📹 Watch & Learn</h2>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/iBYBFqsKchQ" 
+                            allowfullscreen 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Explanation Section -->
+            <div class="explanation-section">
+                <h2>📖 What Does the Poem Mean?</h2>
+                <p>
+                    Sonnet 116 is one of Shakespeare's most famous love poems. In this sonnet, Shakespeare defines what true love really is. He argues that real love is constant and unchanging, no matter what challenges come its way.
+                </p>
+                <p>
+                    The poem says that true love doesn't change when circumstances change or when time passes. It's like a lighthouse (a "star") that guides ships through storms—it remains steady and reliable. Love doesn't weaken as people grow older or as physical beauty fades.
+                </p>
+                <p>
+                    Shakespeare is so confident in his definition of love that he ends the poem by saying: if I'm wrong about this, then I never wrote anything, and no one has ever truly loved. It's his way of saying he's absolutely certain about what real love is.
+                </p>
+            </div>
+
+            <!-- Glossary Section -->
+            <div class="glossary-section">
+                <h2>📚 Key Terms & Definitions</h2>
+                <div class="glossary">
+                    <div class="glossary-item">
+                        <div class="glossary-term">Impediments</div>
+                        <div class="glossary-definition">Obstacles or barriers that get in the way</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Alters / Alteration</div>
+                        <div class="glossary-definition">Changes or modifications</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Tempests</div>
+                        <div class="glossary-definition">Violent storms</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Ever-fixed mark</div>
+                        <div class="glossary-definition">A permanent landmark or beacon that doesn't move (like a lighthouse)</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Star</div>
+                        <div class="glossary-definition">A guiding light used by sailors for navigation; symbolizes something constant and reliable</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Time's fool</div>
+                        <div class="glossary-definition">Something that is controlled or affected by time</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Bending sickle</div>
+                        <div class="glossary-definition">The curved blade that Death/Time uses to cut down life; represents aging and mortality</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Doom</div>
+                        <div class="glossary-definition">Judgment Day; the end of the world</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="quiz-section">
+                <h2>✏️ Test Your Understanding</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">Answer these questions to check your comprehension of the poem.</p>
+
+                <form id="quizForm">
+                    <!-- Question 1 -->
+                    <div class="question">
+                        <h3>1. What is the main topic of Sonnet 116?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                Nature and the seasons
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                True love and its qualities
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                War and conflict
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d">
+                                Friendship and loyalty
+                            </label>
+                        </div>
+                        <div class="feedback" id="feedback1"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question">
+                        <h3>2. According to the poem, what does true love NOT do?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                Last forever
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                Change when circumstances change
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                Remain constant
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="d">
+                                Guide people like a star
+                            </label>
+                        </div>
+                        <div class="feedback" id="feedback2"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question">
+                        <h3>3. Shakespeare compares true love to a star. What does this comparison suggest?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="a">
+                                Love is very far away
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="b">
+                                Love is constant and guides us
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="c">
+                                Love is bright and shiny
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="d">
+                                Love only appears at night
+                            </label>
+                        </div>
+                        <div class="feedback" id="feedback3"></div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question">
+                        <h3>4. What does Shakespeare say about love and time?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                Time makes love stronger
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                Love quickly fades with time
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                True love doesn't change with time
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d">
+                                Time and love are the same thing
+                            </label>
+                        </div>
+                        <div class="feedback" id="feedback4"></div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question">
+                        <h3>5. In the final lines, what does Shakespeare say will happen if he is wrong about love?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="a">
+                                He will write another poem
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="b">
+                                He never wrote anything and no man ever loved
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="c">
+                                He will apologize to readers
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="d">
+                                Love will disappear from the world
+                            </label>
+                        </div>
+                        <div class="feedback" id="feedback5"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Answers</button>
+                </form>
+
+                <div class="score-display" id="scoreDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Correct answers
+        const correctAnswers = {
+            q1: 'b',
+            q2: 'b',
+            q3: 'b',
+            q4: 'c',
+            q5: 'b'
+        };
+
+        // Feedback messages
+        const feedbackMessages = {
+            q1: {
+                correct: "✓ Correct! The poem is about true love and what makes it genuine and lasting.",
+                incorrect: "✗ Not quite. The poem focuses on defining what true love is and its characteristics."
+            },
+            q2: {
+                correct: "✓ Correct! Shakespeare says true love does NOT change when circumstances change.",
+                incorrect: "✗ Not quite. The poem states that true love 'alters not' - it doesn't change when things around it change."
+            },
+            q3: {
+                correct: "✓ Correct! Like a star that guides ships, love is constant and provides direction.",
+                incorrect: "✗ Not quite. The star represents how love is constant and reliable, guiding us through life's challenges."
+            },
+            q4: {
+                correct: "✓ Correct! Shakespeare says love 'bears it out even to the edge of doom' - it lasts forever.",
+                incorrect: "✗ Not quite. The poem says that love doesn't change with time, even as we age."
+            },
+            q5: {
+                correct: "✓ Correct! Shakespeare is so confident he says if he's wrong, then he never wrote anything and no one ever loved.",
+                incorrect: "✗ Not quite. Shakespeare dramatically states that if he's wrong, then he never wrote and no man ever loved."
+            }
+        };
+
+        // Handle form submission
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let score = 0;
+            let totalQuestions = 5;
+
+            // Check each question
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedAnswer = document.querySelector(`input[name="${questionName}"]:checked`);
+                const feedbackElement = document.getElementById('feedback' + i);
+                
+                if (selectedAnswer) {
+                    const isCorrect = selectedAnswer.value === correctAnswers[questionName];
+                    
+                    if (isCorrect) {
+                        score++;
+                        feedbackElement.className = 'feedback correct';
+                        feedbackElement.textContent = feedbackMessages[questionName].correct;
+                    } else {
+                        feedbackElement.className = 'feedback incorrect';
+                        feedbackElement.textContent = feedbackMessages[questionName].incorrect;
+                    }
+                } else {
+                    feedbackElement.className = 'feedback incorrect';
+                    feedbackElement.textContent = '✗ Please select an answer.';
+                }
+            }
+
+            // Display score
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.className = 'score-display show';
+            
+            let message = '';
+            if (score === totalQuestions) {
+                message = `🎉 Perfect Score! ${score}/${totalQuestions} - You have an excellent understanding of Sonnet 116!`;
+            } else if (score >= 3) {
+                message = `👍 Good Job! ${score}/${totalQuestions} - You understand the main ideas of the poem.`;
+            } else {
+                message = `📖 Keep Learning! ${score}/${totalQuestions} - Review the video and explanation, then try again.`;
+            }
+            
+            scoreDisplay.textContent = message;
+
+            // Scroll to show all feedback
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Add click handling for option labels
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+    </script>
+</body>
+</html>
